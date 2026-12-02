@@ -15,10 +15,6 @@ function sanitizeFilename(str) {
     .slice(0, 60);
 }
 
-/**
- * Rewrite PayloadDisplayName and PayloadOrganization to Quyen07
- * while strictly preserving ServerURL, Root CA certificates (<data>), UUIDs, and DNS settings.
- */
 function rebrandMobileconfig(xmlText, customName) {
   const displayValue = escapeXml(customName ? `Quyen07 · ${customName}` : 'Quyen07');
   const orgValue = 'Quyen07';
@@ -36,80 +32,121 @@ function rebrandMobileconfig(xmlText, customName) {
   return updated;
 }
 
+function commonHeaders() {
+  return {
+    Accept: 'application/x-apple-aspen-config, application/xml, text/xml, application/json, */*',
+    Origin: ORIGIN_BASE,
+    Referer: `${ORIGIN_BASE}/`,
+    'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+  };
+}
+
+function tryExtractPlist(text, ct) {
+  if (!text) return null;
+  if (text.includes('<plist') || text.includes('PayloadContent')) return text;
+  if (ct.includes('json')) {
+    try {
+      const j = JSON.parse(text);
+      const candidates = [
+        j.mobileconfig, j.xml, j.plist, j.content, j.data, j.file,
+        j.profile?.mobileconfig, j.profile?.xml, j.profile?.plist
+      ].filter(v => typeof v === 'string');
+      for (const c of candidates) {
+        if (c.includes('<plist') || c.includes('PayloadContent')) return c;
+        try {
+          const decoded = Buffer.from(c, 'base64').toString('utf8');
+          if (decoded.includes('<plist') || decoded.includes('PayloadContent')) return decoded;
+        } catch (_) {}
+      }
+    } catch (_) {}
+  }
+  return null;
+}
+
+async function getDownloadSnippets() {
+  try {
+    const res = await fetch(`${ORIGIN_BASE}/portal.js`, { headers: commonHeaders() });
+    if (!res.ok) return [];
+    const js = await res.text();
+    const matches = [];
+    let idx = 0;
+    while ((idx = js.indexOf('/api/portal/download', idx)) !== -1) {
+      matches.push(js.slice(Math.max(0, idx - 20), idx + 130));
+      idx += 20;
+    }
+    return matches;
+  } catch (_) {
+    return [];
+  }
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { id, profileId, name, url } = req.query || {};
-  const targetId = (id || profileId || '').toString().trim();
+  const q = req.query || {};
+  const targetId = (q.id || q.profileId || '').toString().trim();
+  const targetCode = (q.code || '').toString().trim();
+  const rawUrl = q.url ? q.url.toString().trim() : '';
+  const name = q.name;
 
-  if (!targetId && !url) {
-    return res.status(400).json({
-      error: 'Missing profile id. Provide ?id=<profile.id>'
-    });
+  if (!targetId && !targetCode && !rawUrl) {
+    return res.status(400).json({ error: 'Missing profile id. Provide ?id=<profile.id>' });
   }
 
   const candidateUrls = [];
-
-  if (url && typeof url === 'string' && url.startsWith(`${ORIGIN_BASE}/api/portal/`)) {
-    candidateUrls.push(url);
+  if (rawUrl) {
+    if (rawUrl.startsWith('/')) candidateUrls.push(`${ORIGIN_BASE}${rawUrl}`);
+    else if (rawUrl.startsWith(ORIGIN_BASE)) candidateUrls.push(rawUrl);
   }
-
-  if (targetId) {
-    const encodedId = encodeURIComponent(targetId);
+  for (const val of [targetId, targetCode].filter(Boolean)) {
+    const enc = encodeURIComponent(val);
     candidateUrls.push(
-      `${ORIGIN_BASE}/api/portal/profiles/${encodedId}/mobileconfig`,
-      `${ORIGIN_BASE}/api/portal/profiles/${encodedId}/download`,
-      `${ORIGIN_BASE}/api/portal/mobileconfig/${encodedId}`
+      `${ORIGIN_BASE}/api/portal/download/${enc}.mobileconfig`,
+      `${ORIGIN_BASE}/api/portal/download/${enc}`,
+      `${ORIGIN_BASE}/api/portal/download/${enc}/mobileconfig`,
+      `${ORIGIN_BASE}/api/portal/download/${enc}?device=iphone`,
+      `${ORIGIN_BASE}/api/portal/download/${enc}.mobileconfig?device=iphone`
     );
   }
 
   let upstreamXml = null;
-  let lastStatus = 502;
-  let lastError = 'Upstream fetch failed';
+  const tried = [];
 
-  for (const upstreamUrl of candidateUrls) {
+  for (const upstreamUrl of [...new Set(candidateUrls)]) {
     try {
       const response = await fetch(upstreamUrl, {
         method: 'GET',
-        headers: {
-          Accept: 'application/x-apple-aspen-config, application/xml, text/xml, */*',
-          'User-Agent': 'Quyen07-Vercel-Proxy/1.0'
-        }
+        headers: commonHeaders()
       });
-
-      if (!response.ok) {
-        lastStatus = response.status;
-        lastError = `Upstream returned HTTP ${response.status}`;
-        continue;
-      }
-
+      const ct = (response.headers.get('content-type') || '').toLowerCase();
       const text = await response.text();
-      if (text && (text.includes('<plist') || text.includes('PayloadContent'))) {
-        upstreamXml = text;
+      const extracted = response.ok ? tryExtractPlist(text, ct) : null;
+      if (extracted) {
+        upstreamXml = extracted;
         break;
       }
-
-      lastStatus = 502;
-      lastError = 'Upstream response is not a valid .mobileconfig plist';
-    } catch (err) {
-      lastStatus = 502;
-      lastError = err && err.message ? err.message : 'Network error';
+      tried.push(`${response.status} ${ct.split(';')[0]} -> ${upstreamUrl.replace(ORIGIN_BASE, '')}`);
+    } catch (_) {
+      tried.push(`ERR -> ${upstreamUrl.replace(ORIGIN_BASE, '')}`);
     }
   }
 
   if (!upstreamXml) {
-    return res.status(lastStatus).json({
-      error: 'Không thể tải cấu hình .mobileconfig từ máy chủ gốc.',
-      details: lastError
+    const snippets = await getDownloadSnippets();
+    return res.status(502).json({
+      version: 'v5',
+      error: 'Không thể tải .mobileconfig từ máy chủ gốc.',
+      tried,
+      snippets
     });
   }
 
   const cleanLabel = name ? name.toString().trim() : '';
   const rebrandedXml = rebrandMobileconfig(upstreamXml, cleanLabel);
-  const fileSlug = sanitizeFilename(cleanLabel || targetId || 'locket');
+  const fileSlug = sanitizeFilename(cleanLabel || targetCode || targetId || 'locket');
 
   res.setHeader('Content-Type', 'application/x-apple-aspen-config; charset=utf-8');
   res.setHeader('Content-Disposition', `attachment; filename="Quyen07-${fileSlug}.mobileconfig"`);
