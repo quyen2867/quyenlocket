@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/portal/:path*",
+      "destination": "https://nguyenngocanhtu.duckdns.org/api/portal/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/mobileconfig",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    }
+  ]
+}

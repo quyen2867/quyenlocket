@@ -1,0 +1,16 @@
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/portal/*"
+  to = "/.netlify/functions/portal?path=:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/mobileconfig"
+  to = "/.netlify/functions/mobileconfig"
+  status = 200

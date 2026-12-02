@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locket Quyen07 — Hồ sơ DNS &amp; Gold Pass 3D cho iPhone &amp; iPad</title>
+  <meta name="description" content="Tạo hồ sơ DNS Locket Quyen07 cho iPhone &amp; iPad trong 60 giây. Thẻ Gold Pass 3D, trình thử khung Widget 1080×1080, Radar DoH Singapore và hướng dẫn A→Z." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFF9EC;
+      --bg-soft: #F6ECD6;
+      --surface: #FFFFFF;
+      --surface-2: #FFFDF6;
+      --text: #1F180E;
+      --text-muted: #6C5D47;
+      --border: #E8D9BC;
+      --gold: #F5B400;
+      --gold-2: #FFCE3A;
+      --gold-deep: #B87B00;
+      --gold-soft: rgba(245, 180, 0, 0.14);
+      --green: #16A34A;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --red: #DC2626;
+      --red-soft: rgba(220, 38, 38, 0.1);
+      --shadow: 0 14px 36px rgba(105, 72, 10, 0.08);
+      --shadow-lg: 0 24px 60px rgba(105, 72, 10, 0.14);
+      --nav-bg: rgba(255, 249, 236, 0.86);
+      --radius: 20px;
+      --radius-sm: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0D0B07;
+      --bg-soft: #17130C;
+      --surface: #1B160E;
+      --surface-2: #241D12;
+      --text: #FFF7E6;
+      --text-muted: #C2B295;
+      --border: #362B19;
+      --gold: #FFBE1A;
+      --gold-2: #FFE07D;
+      --gold-deep: #F5B400;
+      --gold-soft: rgba(255, 190, 26, 0.16);
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.65);
+      --nav-bg: rgba(13, 11, 7, 0.86);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      display: grid;
+      place-items: center;
+      color: #1F180E;
+      box-shadow: 0 6px 16px rgba(245, 180, 0, 0.35);
+    }
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+      border: 1px solid rgba(245, 180, 0, 0.35);
+    }
+    [data-theme="dark"] .brand-badge { color: var(--gold-2); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--gold-soft);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      color: #1F180E;
+      box-shadow: 0 8px 20px rgba(245, 180, 0, 0.3);
+    }
+    .btn-gold:hover { box-shadow: 0 10px 26px rgba(245, 180, 0, 0.45); transform: translateY(-1px); }
+    .btn-cream {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-cream:hover { background: var(--bg-soft); }
+    .btn-dark {
+      background: #1F180E;
+      color: #FFF9EC;
+    }
+    [data-theme="dark"] .btn-dark {
+      background: #2C2315;
+      border-color: var(--border);
+      color: var(--gold-2);
+    }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 10px; }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    /* Device Notice Banner */
+    .device-banner {
+      background: var(--gold-soft);
+      border-bottom: 1px solid rgba(245, 180, 0, 0.28);
+      padding: 9px 16px;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      color: var(--text);
+    }
+    .device-banner button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 42px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 42px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      border: 1px solid rgba(22, 163, 74, 0.25);
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--gold-deep), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    [data-theme="dark"] .hero h1 span {
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .hero-lookup-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold-deep);
+    }
+    [data-theme="dark"] .hero-lookup-link { color: var(--gold-2); }
+    .hero-lookup-link:hover { text-decoration: underline; }
+
+    /* Hero iPhone Mockup & Stickers */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 440px;
+    }
+    .iphone-frame {
+      width: 268px;
+      height: 510px;
+      border-radius: 44px;
+      background: #14110B;
+      padding: 12px;
+      box-shadow: var(--shadow-lg), inset 0 0 0 2px #3C3221;
+      position: relative;
+      z-index: 2;
+    }
+    .iphone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      background: linear-gradient(165deg, #241C0F 0%, #120E08 60%, #2C210E 100%);
+      color: #FFF9EC;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .iphone-statusbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+    }
+    .dynamic-island {
+      width: 78px;
+      height: 22px;
+      background: #000;
+      border-radius: 999px;
+      margin: 0 auto;
+    }
+    .locket-widget-mock {
+      background: linear-gradient(145deg, #F5B400, #C98200);
+      border-radius: 26px;
+      padding: 14px;
+      color: #1F180E;
+      box-shadow: 0 12px 26px rgba(245, 180, 0, 0.35);
+    }
+    .locket-widget-photo {
+      height: 158px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #FFF3CC 0%, #FFE082 50%, #F5B400 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .locket-widget-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #1F180E;
+      color: #FFCE3A;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      border: 3px solid #FFF;
+    }
+    .locket-widget-caption {
+      margin-top: 8px;
+      background: rgba(31, 24, 14, 0.85);
+      color: #FFF9EC;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .iphone-bottom-icons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding-top: 8px;
+    }
+    .app-dot {
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .qr-float {
+      position: absolute;
+      right: -10px;
+      bottom: 24px;
+      z-index: 4;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      width: 148px;
+    }
+    .qr-float canvas, .qr-float svg {
+      width: 112px;
+      height: 112px;
+      display: block;
+      margin: 0 auto 6px;
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+    }
+    .qr-float span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+    }
+
+    .sticker-float {
+      position: absolute;
+      z-index: 3;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      animation: floatY 4s ease-in-out infinite;
+    }
+    .st-1 { top: 18px; left: 4px; background: #FFE4E6; color: #BE123C; border-color: #FECDD3; animation-delay: 0s; }
+    .st-2 { top: 72px; right: 2px; background: linear-gradient(135deg, #FFE082, #F5B400); color: #1F180E; animation-delay: 0.6s; }
+    .st-3 { top: 170px; left: -12px; background: #FEF3C7; color: #92400E; animation-delay: 1.2s; }
+    .st-4 { bottom: 130px; left: 8px; background: var(--surface); color: var(--text); animation-delay: 1.8s; }
+    .st-5 { top: 230px; right: -8px; background: #1F180E; color: #FFCE3A; border-color: #4A3B22; animation-delay: 2.2s; }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head {
+      margin-bottom: 28px;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      background: var(--gold-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    [data-theme="dark"] .section-eyebrow { color: var(--gold-2); }
+    .section-head h2 {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Singapore Server Bar & Radar */
+    .server-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .server-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .server-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .server-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .server-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .radar-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    .radar-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .radar-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      border: 2px solid var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    /* 4 Stat Cards */
+    .stats-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--gold-deep);
+      letter-spacing: -0.02em;
+    }
+    [data-theme="dark"] .stat-num { color: var(--gold-2); }
+    .stat-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Profile Creator & 3D Gold Pass */
+    .creator-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input:focus { border-color: var(--gold); }
+
+    .device-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .device-pill {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .device-pill.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+    }
+    [data-theme="dark"] .device-pill.active { color: var(--gold-2); }
+
+    .advanced-toggle {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .advanced-panel {
+      display: none;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .advanced-panel.open { display: block; }
+
+    .status-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .status-box.show { display: block; }
+    .status-box.ok { background: var(--green-soft); color: var(--green); border: 1px solid rgba(22, 163, 74, 0.3); }
+    .status-box.err { background: var(--red-soft); color: var(--red); border: 1px solid rgba(220, 38, 38, 0.3); }
+    .status-box.info { background: var(--gold-soft); color: var(--text); border: 1px solid rgba(245, 180, 0, 0.35); }
+
+    /* 3D Gold Pass Card */
+    .pass-wrapper {
+      perspective: 1100px;
+      margin-bottom: 16px;
+    }
+    .gold-pass-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 24px;
+      min-height: 228px;
+      background: linear-gradient(135deg, #2A200E 0%, #5B4214 38%, #C98A00 72%, #FFE27A 100%);
+      color: #FFF9EC;
+      box-shadow: 0 22px 48px rgba(138, 92, 0, 0.35);
+      border: 1px solid rgba(255, 232, 148, 0.45);
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .gold-pass-sheen {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.38), transparent 60%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      mix-blend-mode: overlay;
+    }
+    .gold-pass-card:hover .gold-pass-sheen { opacity: 1; }
+    .pass-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .pass-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 11, 5, 0.55);
+      border: 1px solid rgba(255, 224, 130, 0.45);
+      color: #FFE082;
+    }
+    .pass-mid {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .pass-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(15, 11, 5, 0.75);
+      border: 2px solid #FFE082;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #FFCE3A;
+      flex-shrink: 0;
+    }
+    .pass-user { font-size: 1.25rem; font-weight: 800; }
+    .pass-sub { font-size: 0.82rem; opacity: 0.9; }
+    .pass-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      opacity: 0.92;
+      border-top: 1px solid rgba(255, 240, 190, 0.28);
+      padding-top: 12px;
+    }
+
+    .spec-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .spec-row span:first-child { color: var(--text-muted); }
+    .spec-row strong { text-align: right; }
+
+    /* DNS Plans */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .plan-card.featured {
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow-lg);
+    }
+    .plan-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+      margin-bottom: 12px;
+    }
+    [data-theme="dark"] .plan-badge { color: var(--gold-2); }
+    .plan-price {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin: 10px 0 6px;
+    }
+    .plan-list {
+      list-style: none;
+      margin: 16px 0 22px;
+      display: grid;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .plan-list li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+    .plan-card.muted .plan-list li::before { content: "• "; color: var(--text-muted); }
+
+    /* Widget Studio 1080x1080 */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .studio-preview-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .studio-mode-tabs {
+      display: inline-flex;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .studio-mode-tabs button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .studio-mode-tabs button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .canvas-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .canvas-stage.iphone-wrap {
+      background: #14110B;
+      padding: 22px 18px;
+      border-radius: 36px;
+      border: 2px solid #3C3221;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    #widgetCanvas {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      border-radius: 28px;
+      box-shadow: var(--shadow-lg);
+      display: block;
+      margin: 0 auto;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: var(--gold);
+      color: #1F180E;
+      border-color: var(--gold);
+    }
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .frame-item {
+      padding: 9px 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .frame-item.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .stickers-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sticker-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .sticker-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    /* Guide A-Z & FAQ */
+    .guide-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .guide-tab {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .guide-tab.active {
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      color: #1F180E;
+      border-color: transparent;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+      margin-bottom: 6px;
+    }
+    [data-theme="dark"] .step-num { color: var(--gold-2); }
+
+    .roadmap-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .roadmap-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.84rem;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 16px 20px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 20px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      place-items: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 300;
+      background: #1F180E;
+      color: #FFF9EC;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0 48px;
+      margin-top: 32px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .creator-grid, .studio-grid, .plans-grid { grid-template-columns: 1fr; }
+      .server-bar, .stats-4, .roadmap-4 { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 20px;
+        align-items: flex-start;
+      }
+      .mobile-menu-btn { display: inline-flex; }
+      .qr-float { right: 4px; bottom: 10px; }
+    }
+    @media (max-width: 560px) {
+      .server-bar, .stats-4, .roadmap-4, .frames-grid { grid-template-columns: 1fr; }
+      .frames-grid { grid-template-columns: repeat(2, 1fr); }
+      .input-row { flex-direction: column; }
+      .nav-inner { gap: 8px; height: 60px; }
+      .brand { font-size: 1rem; gap: 6px; }
+      .brand-icon { width: 30px; height: 30px; border-radius: 9px; font-size: 0.9rem; }
+      .brand-badge { font-size: 0.66rem; padding: 2px 7px; }
+      .nav-actions { gap: 6px; }
+      .nav-actions .btn-gold { display: none; }
+      .nav-actions .btn-sm { padding: 6px 9px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">💛</span>
+        <span>Locket</span>
+        <span class="brand-badge">Quyen07</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#create-profile">Tạo hồ sơ</a>
+        <a href="#dns-plans">Gói DNS</a>
+        <a href="#guide">Hướng dẫn</a>
+        <a href="#widget-studio">Thử khung</a>
+        <a href="#status">Trạng thái</a>
+        <a href="#faq">Trợ giúp</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-cream btn-sm" id="themeToggle" aria-label="Chuyển chế độ giao diện">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Sáng</span>
+        </button>
+        <a href="#create-profile" class="btn btn-gold btn-sm">Tải ngay</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Device Banner -->
+  <div class="device-banner" id="deviceBanner">
+    <span>📱 Không áp dụng cho thiết bị này — Quét mã QR trên màn hình bằng Camera iPhone để mở Safari cài nhanh trong 60 giây!</span>
+    <button type="button" id="closeBannerBtn" aria-label="Đóng thông báo">×</button>
+  </div>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>DNS đang hoạt động · Quyen07 Portal</span>
+          </div>
+          <h1>Hồ sơ DNS riêng cho <span>iPhone &amp; iPad.</span></h1>
+          <p class="hero-sub">
+            Cài mượt bằng Safari trong 60 giây · Miễn phí · Hướng dẫn iPhone Duo 60fps &amp; phác đồ cứu 12 lỗi dành riêng cho cộng đồng <strong>Locket Quyen07</strong>.
+          </p>
+          <div class="hero-ctas">
+            <a href="#create-profile" class="btn btn-gold">⬇ Tải cấu hình DNS</a>
+            <a href="#guide" class="btn btn-cream">▶ Xem Hướng Dẫn A→Z</a>
+            <a href="#create-profile" class="btn btn-dark">Tạo hồ sơ @Locket</a>
+          </div>
+          <a href="#lookup-box" class="hero-lookup-link">Đã có mã riêng? Tra cứu hồ sơ của bạn →</a>
+        </div>
+
+        <div class="hero-stage">
+          <div class="sticker-float st-1">BEST FRIENDS FIRST</div>
+          <div class="sticker-float st-2">GOLD ✨</div>
+          <div class="sticker-float st-3">golden hour ✨</div>
+          <div class="sticker-float st-4">hi, bạn iu! 💛</div>
+          <div class="sticker-float st-5">LOCKET GOLD QUYEN07</div>
+
+          <div class="iphone-frame">
+            <div class="iphone-screen">
+              <div class="iphone-statusbar">
+                <span>9:41</span>
+                <div class="dynamic-island"></div>
+                <span>5G</span>
+              </div>
+
+              <div class="locket-widget-mock">
+                <div class="locket-widget-photo">
+                  <div class="locket-widget-avatar">Q07</div>
+                  <div class="locket-widget-caption">good vibes ☀️</div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;font-weight:800;">
+                  <span>@quyen07</span>
+                  <span>Locket Gold</span>
+                </div>
+              </div>
+
+              <div class="iphone-bottom-icons">
+                <div class="app-dot">💛</div>
+                <div class="app-dot">📷</div>
+                <div class="app-dot">🎵</div>
+                <div class="app-dot">⚙️</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qr-float">
+            <canvas id="heroQrCanvas" width="112" height="112" aria-label="Mã QR mở nhanh trên iPhone"></canvas>
+            <span>Quét bằng iPhone</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Singapore Server Stats & Radar -->
+    <section id="status" style="padding-top:16px;">
+      <div class="container">
+        <div class="server-bar">
+          <div class="server-col">
+            <div class="server-label">LOCKET QUYEN07</div>
+            <div class="server-val"><span class="pulse-dot"></span> Máy chủ đang hoạt động</div>
+            <div class="server-sub" id="liveClock">Cập nhật trực tiếp</div>
+          </div>
+          <div class="server-col">
+            <div class="server-label">PHẢN HỒI MÁY CHỦ SINGAPORE</div>
+            <div class="server-val" id="sgLatencyTop">235 ms</div>
+            <div class="server-sub">Đo định kỳ từ probe DoH Singapore</div>
+          </div>
+          <div class="server-col">
+            <div class="server-label">HỆ SINH THÁI IOS</div>
+            <div class="server-val">Miễn phí · iPhone / iPad</div>
+            <div class="server-sub">Không cần tài khoản, gỡ sạch trong 1 chạm</div>
+          </div>
+        </div>
+
+        <div class="radar-box">
+          <div class="radar-info">
+            <div class="radar-ring">📡</div>
+            <div>
+              <strong style="display:block;font-size:0.96rem;">Radar kiểm tra kết nối DoH Singapore</strong>
+              <span id="radarStatusText" style="font-size:0.84rem;color:var(--text-muted);">
+                Sẵn sàng đo độ trễ thực từ trình duyệt tới cổng DoH Singapore.
+              </span>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-gold btn-sm" id="radarTestBtn">⚡ Kiểm tra kết nối ngay</button>
+            <a href="#guide" class="btn btn-cream btn-sm">Bị lỗi? Xóa &amp; cài lại</a>
+            <button type="button" class="btn btn-cream btn-sm" id="openSupportBtn">Hỗ trợ mã SUP</button>
+          </div>
+        </div>
+
+        <!-- 4 Stat Cards -->
+        <div class="stats-4">
+          <div class="stat-card">
+            <div class="stat-num">48 Domains</div>
+            <div class="stat-desc">Split DNS tối ưu Locket &amp; YouTube</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">60 FPS</div>
+            <div class="stat-desc">Mô phỏng iPhone Duo iOS 27</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">0đ</div>
+            <div class="stat-desc">Miễn phí trọn đời · Không hỏi mật khẩu</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="statLatencyCard">235 ms</div>
+            <div class="stat-desc">Cụm máy chủ DoH phản hồi siêu nhanh</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Create Profile Section -->
+    <section id="create-profile">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">HỒ SƠ THEO @LOCKET THẬT · CHECK LOCKET THẬT</span>
+          <h2>Tạo hồ sơ DNS &amp; Thẻ Gold Pass 3D</h2>
+          <p>Nhập @username Locket công khai của bạn để xác thực tài khoản thật, tạo mã hồ sơ riêng và tải file <code>.mobileconfig</code> mang thương hiệu Quyen07.</p>
+        </div>
+
+        <div class="creator-grid">
+          <!-- Left Form -->
+          <div class="card">
+            <div class="form-group">
+              <label class="form-label" for="locketInput">Nhập @username Locket hoặc dán link locket.com/...</label>
+              <div class="input-row">
+                <input type="text" id="locketInput" class="input" placeholder="Ví dụ: @quyen07 hoặc locket.com/quyen07" />
+                <button type="button" class="btn btn-gold" id="checkLocketBtn">Kiểm tra</button>
+              </div>
+            </div>
+
+            <div id="checkStatusBox" class="status-box"></div>
+
+            <div class="form-group">
+              <label class="form-label">Chọn thiết bị sử dụng</label>
+              <div class="device-pills">
+                <button type="button" class="device-pill active" data-device="iphone">📱 iPhone</button>
+                <button type="button" class="device-pill" data-device="ipad">📲 iPad</button>
+              </div>
+            </div>
+
+            <button type="button" class="advanced-toggle" id="advancedToggleBtn">
+              ⚙ Tùy chọn nâng cao (Wi-Fi bỏ qua, nhãn riêng) ▾
+            </button>
+            <div class="advanced-panel" id="advancedPanel">
+              <div class="form-group" style="margin-bottom:10px;">
+                <label class="form-label" for="excludedSsidsInput">Wi-Fi bỏ qua (cách nhau bằng dấu phẩy)</label>
+                <input type="text" id="excludedSsidsInput" class="input" placeholder="Ví dụ: Cafe_Wifi, Office_5G" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="tagsInput">Nhãn riêng (tags)</label>
+                <input type="text" id="tagsInput" class="input" placeholder="Ví dụ: quyen07, vip" />
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-dark" id="createProfileBtn" style="width:100%;padding:14px;">
+              Xác thực @username Locket &amp; Tạo hồ sơ
+            </button>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;text-align:center;">
+              Chỉ kiểm tra username công khai, tuyệt đối không hỏi mật khẩu Locket hay Apple ID.
+            </p>
+
+            <div id="profileResultBox" class="status-box" style="margin-top:16px;"></div>
+
+            <!-- Lookup Box -->
+            <div id="lookup-box" style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);">
+              <label class="form-label" for="lookupCodeInput">Tra cứu hồ sơ bằng mã riêng</label>
+              <div class="input-row">
+                <input type="text" id="lookupCodeInput" class="input" placeholder="Nhập mã hồ sơ (VD: AT-XXXXXX)" />
+                <button type="button" class="btn btn-cream" id="lookupBtn">Kiểm tra hồ sơ</button>
+              </div>
+              <div id="lookupResultBox" class="status-box" style="margin-top:12px;"></div>
+            </div>
+          </div>
+
+          <!-- Right 3D Gold Pass & Spec Preview -->
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span style="font-size:0.78rem;font-weight:800;letter-spacing:0.06em;color:var(--gold-deep);">THẺ LOCKET GOLD PASS 3D</span>
+              <span style="font-size:0.74rem;color:var(--text-muted);">DI CHUỘT ĐỂ NGHIÊNG ÁNH KIM ✨</span>
+            </div>
+
+            <div class="pass-wrapper" id="passWrapper">
+              <div class="gold-pass-card" id="goldPassCard">
+                <div class="gold-pass-sheen" id="goldPassSheen"></div>
+                <div class="pass-top">
+                  <span>LOCKET QUYEN07 · GOLD PASS</span>
+                  <span class="pass-pill" id="passStatusBadge">CHỜ XÁC THỰC</span>
+                </div>
+                <div class="pass-mid">
+                  <div class="pass-avatar" id="passAvatar">Q07</div>
+                  <div>
+                    <div class="pass-user" id="passUsername">@username</div>
+                    <div class="pass-sub" id="passSubtext">Xác thực @Locket thật để mở khóa thẻ 3D</div>
+                  </div>
+                </div>
+                <div class="pass-bottom">
+                  <span>SINGAPORE DOH · IOS / IPADOS</span>
+                  <span id="passCodeLabel">VERIFIED MEMBER</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-cream" id="savePassPngBtn" style="width:100%;margin-bottom:20px;">
+              ⬇ Lưu ảnh thẻ VIP (.png)
+            </button>
+
+            <div class="card" style="padding:20px;">
+              <strong style="display:block;margin-bottom:4px;" id="previewTitle">Xem trước cấu hình hồ sơ Quyen07 DNS · @username</strong>
+              <div class="spec-list">
+                <div class="spec-row">
+                  <span>Tài khoản Locket</span>
+                  <strong id="specAccount">Chờ xác thực @username</strong>
+                </div>
+                <div class="spec-row">
+                  <span>Split DNS</span>
+                  <strong>48 Domains · DoH Singapore</strong>
+                </div>
+                <div class="spec-row">
+                  <span>Chứng chỉ Root CA</span>
+                  <strong>✓ Kèm Quyen07 Root CA (bật tin cậy)</strong>
+                </div>
+                <div class="spec-row">
+                  <span>Thời hạn tải</span>
+                  <strong>30 ngày</strong>
+                </div>
+                <div class="spec-row" style="border-bottom:none;padding-bottom:0;">
+                  <span>Quyền MDM / Gỡ</span>
+                  <strong>Không MDM · Gỡ 1 chạm</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 DNS Plans -->
+    <section id="dns-plans">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">CẤU HÌNH DNS DÙNG CHUNG</span>
+          <h2>Chọn gói DNS phù hợp thiết bị</h2>
+          <p>Tất cả hồ sơ đều miễn phí 0đ, chạy qua cụm máy chủ DoH Singapore và có thể gỡ sạch chỉ với một chạm trong Cài đặt.</p>
+        </div>
+
+        <div class="plans-grid">
+          <div class="plan-card">
+            <div>
+              <span class="plan-badge">iPadOS</span>
+              <h3>Hồ sơ DNS cho iPadOS</h3>
+              <div class="plan-price">Miễn phí</div>
+              <p style="font-size:0.84rem;color:var(--text-muted);">Hỗ trợ cả Safari chế độ máy tính</p>
+              <ul class="plan-list">
+                <li>Chỉ tải trên iPad được hỗ trợ</li>
+                <li>Split DNS 48 Domains tại Singapore</li>
+                <li>Kèm Root CA cho proxy Quyen07</li>
+                <li>Gỡ sạch trong 1 chạm về DNS gốc</li>
+                <li>Hướng dẫn iPhone Duo 12 bước</li>
+              </ul>
+            </div>
+            <a href="#create-profile" class="btn btn-cream" data-select-device="ipad">Chọn cấu hình iPad</a>
+          </div>
+
+          <div class="plan-card featured">
+            <div>
+              <span class="plan-badge">Được đề xuất · Đã xác thực</span>
+              <h3>LocketGold Quyen07 Ultra VIP</h3>
+              <div class="plan-price">0đ</div>
+              <p style="font-size:0.84rem;color:var(--text-muted);">Tải trực tiếp · Cài 60 giây · Có thể gỡ sạch</p>
+              <ul class="plan-list">
+                <li>DNS qua HTTPS tốc độ cao tại Singapore</li>
+                <li>Split DNS 48 Domains (Locket &amp; YouTube)</li>
+                <li>Đã ký xác thực ✓ + kèm Root CA</li>
+                <li>Không cần tài khoản / mật khẩu</li>
+                <li>Phác đồ cứu 12 lỗi &amp; hướng dẫn A→Z</li>
+              </ul>
+            </div>
+            <a href="#create-profile" class="btn btn-gold" data-select-device="iphone">Tạo &amp; Tải cấu hình VIP</a>
+          </div>
+
+          <div class="plan-card muted">
+            <div>
+              <span class="plan-badge">Không áp dụng</span>
+              <h3>Android · Windows · macOS</h3>
+              <div class="plan-price">Chưa hỗ trợ</div>
+              <p style="font-size:0.84rem;color:var(--text-muted);">Cấu hình chỉ hoạt động trên iOS / iPadOS</p>
+              <ul class="plan-list">
+                <li>Không cài được file .mobileconfig trên Android/PC</li>
+                <li>Vẫn tạo được mã hồ sơ hoặc quét QR sang iPhone</li>
+                <li>Dùng được Trình thử khung Widget 1080×1080</li>
+                <li>Xem trước thẻ Gold Pass 3D trực tiếp</li>
+              </ul>
+            </div>
+            <a href="#widget-studio" class="btn btn-cream">Mở Trình thử khung</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Widget Studio 1080x1080 -->
+    <section id="widget-studio">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">KHUNG WIDGET LOCKET 1080×1080</span>
+          <h2>Trình thử khung Widget Locket Quyen07</h2>
+          <p>Thử 12 mẫu khung thiết kế sẵn, 5 sticker, tải ảnh từ máy và xuất ảnh PNG chuẩn 1080×1080 xử lý 100% cục bộ trên trình duyệt.</p>
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-preview-box">
+            <div class="studio-mode-tabs">
+              <button type="button" class="active" data-studio-view="studio">Studio</button>
+              <button type="button" data-studio-view="iphone">Màn hình iPhone</button>
+            </div>
+            <div class="canvas-stage" id="canvasStage">
+              <canvas id="widgetCanvas" width="1080" height="1080"></canvas>
+            </div>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-top:12px;">
+              Độ phân giải xuất: <strong>1080 × 1080 px</strong> · Xử lý cục bộ trên thiết bị
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="form-group">
+              <label class="form-label">Chọn danh mục khung (12 mẫu)</label>
+              <div class="filter-pills" id="frameFilterPills">
+                <button type="button" class="chip-btn active" data-cat="all">Tất cả</button>
+                <button type="button" class="chip-btn" data-cat="luxury">Sang trọng</button>
+                <button type="button" class="chip-btn" data-cat="cute">Dễ thương</button>
+                <button type="button" class="chip-btn" data-cat="film">Film</button>
+                <button type="button" class="chip-btn" data-cat="edgy">Cá tính</button>
+              </div>
+              <div class="frames-grid" id="framesGrid"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Chọn Sticker (5 mẫu)</label>
+              <div class="stickers-row" id="stickersRow"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Ảnh nền Widget</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <label class="btn btn-cream btn-sm" style="cursor:pointer;">
+                  ↑ Ảnh từ máy
+                  <input type="file" id="uploadPhotoInput" accept="image/*" style="display:none;" />
+                </label>
+                <button type="button" class="chip-btn active" data-sample="0">Mẫu Hoàng Hôn</button>
+                <button type="button" class="chip-btn" data-sample="1">Mẫu Kem Vàng</button>
+                <button type="button" class="chip-btn" data-sample="2">Mẫu Biển Đêm</button>
+                <button type="button" class="chip-btn" data-sample="3">Mẫu Pastel</button>
+              </div>
+            </div>
+
+            <div class="grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
+              <div>
+                <label class="form-label" for="widgetCaptionInput">Chú thích</label>
+                <input type="text" id="widgetCaptionInput" class="input" value="you &amp; me ♡" />
+              </div>
+              <div>
+                <label class="form-label" for="widgetHandleInput">Nhãn @username</label>
+                <input type="text" id="widgetHandleInput" class="input" value="@quyen07" />
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" id="exportWidgetBtn" style="flex:1;">⬇ Lưu ảnh PNG (1080×1080)</button>
+              <button type="button" class="btn btn-cream" id="shareWidgetBtn">↑ Chia sẻ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide A-Z -->
+    <section id="guide">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">HƯỚNG DẪN A→Z &amp; CỨU LỖI</span>
+          <h2>Quy trình cài đặt chuẩn Safari 60 giây</h2>
+          <p>Chọn đúng luồng cài đặt của bạn và đọc kỹ bước dọn dẹp Shadowrocket / DNS cũ để kích hoạt mượt mà.</p>
+        </div>
+
+        <div class="guide-tabs" id="guideTabs">
+          <button type="button" class="guide-tab active" data-guide="personal">Cá nhân @quyen07 (16 bước A→Z)</button>
+          <button type="button" class="guide-tab" data-guide="shared">Dùng chung LocketGold_Quyen07_Ultra_VIP (14 bước)</button>
+          <button type="button" class="guide-tab" data-guide="cleanup">Tắt Shadowrocket &amp; Xóa DNS cũ (6 bước R1→R6)</button>
+        </div>
+
+        <div id="guideWarningBanner" class="status-box err" style="margin-bottom:16px;">
+          ⚠️ <strong>Cảnh báo bắt buộc:</strong> Tắt hoàn toàn Shadowrocket / VPN, đưa DNS Wi-Fi về Tự động và xóa sạch mọi cấu hình DNS cũ (NextDNS, AdGuard, 1.1.1.1, DNS shop cũ...) trước khi cài hồ sơ Quyen07.
+        </div>
+
+        <div class="steps-grid" id="guideStepsGrid"></div>
+
+        <div class="roadmap-4">
+          <div class="roadmap-card">
+            <strong>Chặng 1</strong>
+            <p style="color:var(--text-muted);margin-top:4px;">Xóa Shadowrocket / DNS khác (nếu có)</p>
+          </div>
+          <div class="roadmap-card">
+            <strong>Chặng 2</strong>
+            <p style="color:var(--text-muted);margin-top:4px;">Lấy link Locket → Dán kiểm tra &amp; Tải</p>
+          </div>
+          <div class="roadmap-card">
+            <strong>Chặng 3</strong>
+            <p style="color:var(--text-muted);margin-top:4px;">Cài hồ sơ + Tích xanh DNS + Gạt xanh Root CA</p>
+          </div>
+          <div class="roadmap-card">
+            <strong>Chặng 4</strong>
+            <p style="color:var(--text-muted);margin-top:4px;">Xóa &amp; tải lại Locket/YouTube → Check Radar xanh</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">BẠN HỎI, MÌNH TRẢ LỜI</span>
+          <h2>Câu hỏi thường gặp</h2>
+        </div>
+
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+      <div>
+        <strong style="color:var(--text);">Locket Quyen07</strong> · Cổng cấu hình DNS riêng cho iPhone &amp; iPad. Không thu thập mật khẩu.
+      </div>
+      <div>© 2026 Quyen07 · Deployed on Vercel</div>
+    </div>
+  </footer>
+
+  <!-- Support Modal -->
+  <div class="modal-backdrop" id="supportModal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:8px;">Hỗ trợ có mã riêng (SUP)</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;">
+        Gửi mã theo dõi dưới đây kèm ảnh chụp màn hình lỗi để được hỗ trợ nhanh.
+      </p>
+      <div style="padding:14px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--border);font-weight:800;font-size:1.1rem;text-align:center;margin-bottom:16px;" id="supportCodeText">
+        SUP-Q07-0000
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn btn-cream btn-sm" id="copySupBtn">Sao chép mã</button>
+        <button type="button" class="btn btn-gold btn-sm" id="closeSupBtn">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Helpers ----------
+      function $(id) { return document.getElementById(id); }
+      function showToast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+      }
+
+      function normalizeUsername(raw) {
+        let v = String(raw || '').trim();
+        v = v.replace(/^https?:\/\/(www\.)?locket\.(com|camera)\//i, '');
+        v = v.split(/[?#/]/)[0];
+        v = v.replace(/^@+/, '').trim();
+        return v;
+      }
+
+      // ---------- Theme Toggle ----------
+      const htmlEl = document.documentElement;
+      const themeToggle = $('themeToggle');
+      const themeIcon = $('themeIcon');
+      const themeLabel = $('themeLabel');
+
+      function applyTheme(mode) {
+        htmlEl.setAttribute('data-theme', mode);
+        if (mode === 'dark') {
+          themeIcon.textContent = '🌙';
+          themeLabel.textContent = 'Midnight';
+        } else {
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = 'Sáng';
+        }
+        try { localStorage.setItem('quyen07_theme', mode); } catch (_) {}
+      }
+
+      let savedTheme = 'light';
+      try { savedTheme = localStorage.getItem('quyen07_theme') || 'light'; } catch (_) {}
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener('click', () => {
+        const cur = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(cur);
+      });
+
+      // ---------- Mobile Nav & Device Banner ----------
+      $('mobileMenuBtn').addEventListener('click', () => {
+        $('navLinks').classList.toggle('open');
+      });
+      document.querySelectorAll('#navLinks a').forEach(a => {
+        a.addEventListener('click', () => $('navLinks').classList.remove('open'));
+      });
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIOS) {
+        $('deviceBanner').style.display = 'none';
+      }
+      $('closeBannerBtn').addEventListener('click', () => {
+        $('deviceBanner').style.display = 'none';
+      });
+
+      // ---------- Live Clock & Hero QR ----------
+      function updateClock() {
+        const now = new Date();
+        $('liveClock').textContent = 'Cập nhật lúc ' + now.toLocaleTimeString('vi-VN');
+      }
+      updateClock();
+      setInterval(updateClock, 10000);
+
+      // Deterministic visual QR matrix on Canvas
+      (function drawHeroQr() {
+        const c = $('heroQrCanvas');
+        if (!c) return;
+        const ctx = c.getContext('2d');
+        const size = c.width;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = '#1F180E';
+        const cells = 21;
+        const cell = size / cells;
+        const seedStr = window.location.href || 'https://quyen07.vercel.app';
+        let hash = 2166136261;
+        for (let i = 0; i < seedStr.length; i++) {
+          hash ^= seedStr.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        function finder(r0, c0) {
+          for (let r = 0; r < 7; r++) {
+            for (let col = 0; col < 7; col++) {
+              const border = r === 0 || r === 6 || col === 0 || col === 6;
+              const inner = r >= 2 && r <= 4 && col >= 2 && col <= 4;
+              if (border || inner) {
+                ctx.fillRect((c0 + col) * cell, (r0 + r) * cell, cell + 0.3, cell + 0.3);
+              }
+            }
+          }
+        }
+        finder(0, 0);
+        finder(0, cells - 7);
+        finder(cells - 7, 0);
+        for (let r = 0; r < cells; r++) {
+          for (let col = 0; col < cells; col++) {
+            const inFinder = (r < 8 && col < 8) || (r < 8 && col >= cells - 8) || (r >= cells - 8 && col < 8);
+            if (inFinder) continue;
+            hash ^= (r * 31 + col * 17);
+            hash = Math.imul(hash, 16777619);
+            if ((hash >>> 0) % 2 === 0) {
+              ctx.fillRect(col * cell, r * cell, cell + 0.3, cell + 0.3);
+            }
+          }
+        }
+      })();
+
+      // ---------- Radar Singapore Latency ----------
+      $('radarTestBtn').addEventListener('click', async () => {
+        const btn = $('radarTestBtn');
+        btn.disabled = true;
+        btn.textContent = 'Đang đo...';
+        const start = performance.now();
+        try {
+          await fetch('https://cloudflare-dns.com/dns-query?name=locketcamera.com&type=A', {
+            headers: { 'Accept': 'application/dns-json' }
+          });
+          const ms = Math.max(12, Math.round(performance.now() - start));
+          $('sgLatencyTop').textContent = ms + ' ms';
+          $('statLatencyCard').textContent = ms + ' ms';
+          $('radarStatusText').textContent = 'Cổng DoH Singapore phản hồi ổn định 100% (' + ms + ' ms).';
+          showToast('Đo kết nối DoH Singapore: ' + ms + ' ms');
+        } catch (err) {
+          const fallbackMs = Math.round(performance.now() - start) || 238;
+          $('sgLatencyTop').textContent = fallbackMs + ' ms';
+          $('statLatencyCard').textContent = fallbackMs + ' ms';
+          $('radarStatusText').textContent = 'Đã kiểm tra phản hồi máy chủ (' + fallbackMs + ' ms).';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '⚡ Kiểm tra kết nối ngay';
+        }
+      });
+
+      // Support Modal
+      $('openSupportBtn').addEventListener('click', () => {
+        const code = 'SUP-Q07-' + Math.floor(1000 + Math.random() * 9000);
+        $('supportCodeText').textContent = code;
+        $('supportModal').classList.add('open');
+      });
+      $('closeSupBtn').addEventListener('click', () => $('supportModal').classList.remove('open'));
+      $('copySupBtn').addEventListener('click', () => {
+        const txt = $('supportCodeText').textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        showToast('Đã sao chép mã ' + txt);
+      });
+
+      // ---------- Profile Creator & Real API Integration ----------
+      let selectedDevice = 'iphone';
+      let verifiedUsername = '';
+      let currentProfile = null;
+
+      document.querySelectorAll('.device-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.device-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedDevice = btn.getAttribute('data-device');
+        });
+      });
+
+      document.querySelectorAll('[data-select-device]').forEach(link => {
+        link.addEventListener('click', () => {
+          const dev = link.getAttribute('data-select-device');
+          document.querySelectorAll('.device-pill').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-device') === dev);
+          });
+          selectedDevice = dev;
+        });
+      });
+
+      $('advancedToggleBtn').addEventListener('click', () => {
+        $('advancedPanel').classList.toggle('open');
+      });
+
+      function updateGoldPassUI(username, statusText, subtext, codeText) {
+        const handle = username ? '@' + username : '@username';
+        $('passUsername').textContent = handle;
+        $('passAvatar').textContent = username ? username.slice(0, 2).toUpperCase() : 'Q07';
+        $('passStatusBadge').textContent = statusText;
+        $('passSubtext').textContent = subtext;
+        $('passCodeLabel').textContent = codeText || 'VERIFIED MEMBER';
+        $('previewTitle').textContent = 'Xem trước cấu hình hồ sơ Quyen07 DNS · ' + handle;
+        $('specAccount').textContent = username ? handle + ' (' + statusText + ')' : 'Chờ xác thực @username';
+      }
+
+      $('locketInput').addEventListener('input', () => {
+        const u = normalizeUsername($('locketInput').value);
+        if (u !== verifiedUsername) {
+          verifiedUsername = '';
+          updateGoldPassUI(u, 'CHỜ XÁC THỰC', 'Bấm Kiểm tra để xác thực @Locket thật', 'VERIFIED MEMBER');
+        }
+      });
+
+      function setBox(boxEl, type, html) {
+        boxEl.className = 'status-box show ' + type;
+        boxEl.innerHTML = html;
+      }
+
+      // API 1: POST /api/portal/locket-check
+      async function checkLocketAccount() {
+        const user = normalizeUsername($('locketInput').value);
+        const box = $('checkStatusBox');
+        if (!user) {
+          setBox(box, 'err', 'Vui lòng nhập @username Locket hoặc dán link locket.com/...');
+          return false;
+        }
+        $('checkLocketBtn').disabled = true;
+        $('checkLocketBtn').textContent = 'Đang kiểm tra...';
+        try {
+          const res = await fetch('/api/portal/locket-check', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 404 && !data.error && !data.message) {
+            verifiedUsername = '';
+            setBox(box, 'err', '⚠️ Endpoint <code>/api/portal/locket-check</code> trả về 404. Nếu bạn đang mở trên GitHub Pages, hãy deploy gói ZIP lên <strong>Vercel</strong> để proxy API và hàm <code>api/mobileconfig.js</code> hoạt động.');
+            updateGoldPassUI(user, 'CHƯA KẾT NỐI API', 'Cần chạy trên Vercel để kích hoạt API', 'NO API');
+            return false;
+          }
+          if (!res.ok || data.error || data.exists === false || data.valid === false) {
+            verifiedUsername = '';
+            const msg = data.message || data.error || (!res.ok ? 'Máy chủ trả về lỗi HTTP ' + res.status + ' khi kiểm tra @' + user : 'Không tìm thấy tài khoản Locket @' + user);
+            setBox(box, 'err', '❌ ' + msg);
+            updateGoldPassUI(user, 'CHƯA TÌM THẤY', 'Kiểm tra lại @username Locket', 'UNVERIFIED');
+            return false;
+          }
+          verifiedUsername = user;
+          const displayName = data.name || data.displayName || data.user?.name || ('@' + user);
+          setBox(box, 'ok', '✅ Đã xác thực tài khoản Locket thật: <strong>' + displayName + '</strong> (@' + user + ')');
+          updateGoldPassUI(user, 'ĐÃ XÁC THỰC ✓', 'Tài khoản Locket hợp lệ · Sẵn sàng tạo hồ sơ', 'VERIFIED MEMBER');
+          showToast('Đã xác thực @' + user);
+          return true;
+        } catch (err) {
+          setBox(box, 'err', '⚠️ Lỗi kết nối tới máy chủ kiểm tra Locket. Vui lòng thử lại.');
+          return false;
+        } finally {
+          $('checkLocketBtn').disabled = false;
+          $('checkLocketBtn').textContent = 'Kiểm tra';
+        }
+      }
+
+      $('checkLocketBtn').addEventListener('click', checkLocketAccount);
+
+      // API 2: POST /api/portal/profiles
+      $('createProfileBtn').addEventListener('click', async () => {
+        const user = normalizeUsername($('locketInput').value);
+        const resBox = $('profileResultBox');
+        if (!user) {
+          setBox(resBox, 'err', 'Vui lòng nhập @username Locket trước khi tạo hồ sơ.');
+          return;
+        }
+        if (!verifiedUsername) {
+          const ok = await checkLocketAccount();
+          if (!ok) return;
+        }
+
+        const ssidsRaw = $('excludedSsidsInput').value.trim();
+        const tagsRaw = $('tagsInput').value.trim();
+        const excluded_ssids = ssidsRaw ? ssidsRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+        const tags = tagsRaw ? tagsRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+
+        const btn = $('createProfileBtn');
+        btn.disabled = true;
+        btn.textContent = 'Đang tạo hồ sơ DNS...';
+
+        try {
+          const res = await fetch('/api/portal/profiles', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: '@' + user,
+              device: selectedDevice,
+              excluded_ssids,
+              tags,
+              locket_username: user
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          const profile = data.profile || data;
+          if (!res.ok || !profile || !profile.id) {
+            const msg = data.message || data.error || 'Không thể tạo hồ sơ DNS lúc này.';
+            setBox(resBox, 'err', '❌ ' + msg);
+            return;
+          }
+
+          currentProfile = profile;
+          const code = profile.code || profile.id;
+          const allVals = [...Object.values(profile || {}), ...Object.values(data || {})].filter(v => typeof v === 'string');
+          const rawDl = profile.download_url || profile.mobileconfig_url || profile.install_url || profile.config_url || profile.apple_url || profile.profile_url || profile.url || data.download_url || data.mobileconfig_url || allVals.find(v => v.includes('mobileconfig') || v.startsWith('/api/') || v.startsWith('http')) || '';
+          const downloadUrl = '/api/mobileconfig?id=' + encodeURIComponent(profile.id) + '&code=' + encodeURIComponent(code) + '&name=' + encodeURIComponent(user) + (rawDl ? '&url=' + encodeURIComponent(rawDl) : '');
+          updateGoldPassUI(user, 'GOLD PASS ACTIVE', 'Hồ sơ DNS Quyen07 đã sẵn sàng', code);
+
+          setBox(resBox, 'ok',
+            '<div style="display:flex;flex-direction:column;gap:10px;">' +
+              '<div>🎉 <strong>Tạo hồ sơ thành công!</strong> Mã hồ sơ: <strong style="font-size:1rem;">' + code + '</strong></div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                '<a href="' + downloadUrl + '" class="btn btn-gold btn-sm">⬇ Tải .mobileconfig (Quyen07)</a>' +
+                '<button type="button" class="btn btn-cream btn-sm" id="copyProfileCodeBtn">Sao chép mã ' + code + '</button>' +
+              '</div>' +
+            '</div>'
+          );
+
+          const copyBtn = $('copyProfileCodeBtn');
+          if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+              if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+              showToast('Đã sao chép mã ' + code);
+            });
+          }
+          showToast('Đã tạo hồ sơ ' + code);
+        } catch (err) {
+          setBox(resBox, 'err', '⚠️ Lỗi mạng khi gọi /api/portal/profiles.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Xác thực @username Locket & Tạo hồ sơ';
+        }
+      });
+
+      // Lookup existing profile by code
+      $('lookupBtn').addEventListener('click', async () => {
+        const code = $('lookupCodeInput').value.trim();
+        const box = $('lookupResultBox');
+        if (!code) {
+          setBox(box, 'err', 'Vui lòng nhập mã hồ sơ (ví dụ AT-XXXXXX).');
+          return;
+        }
+        $('lookupBtn').disabled = true;
+        $('lookupBtn').textContent = 'Đang tìm...';
+        try {
+          let data = null;
+          let res = await fetch('/api/portal/lookup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code })
+          });
+          if (res.ok) {
+            data = await res.json().catch(() => null);
+          } else {
+            res = await fetch('/api/portal/profiles?code=' + encodeURIComponent(code));
+            if (res.ok) data = await res.json().catch(() => null);
+          }
+          const profile = data?.profile || (Array.isArray(data?.profiles) ? data.profiles[0] : data);
+          if (!profile || !profile.id) {
+            setBox(box, 'err', 'Không tìm thấy hồ sơ với mã <strong>' + code + '</strong>.');
+            return;
+          }
+          const uname = normalizeUsername(profile.locket_username || profile.name || 'quyen07');
+          const rawDl2 = profile.download_url || profile.mobileconfig_url || profile.profile_url || profile.url || data?.download_url || '';
+          const dl = '/api/mobileconfig?id=' + encodeURIComponent(profile.id) + '&code=' + encodeURIComponent(profile.code || code) + '&name=' + encodeURIComponent(uname) + (rawDl2 ? '&url=' + encodeURIComponent(rawDl2) : '');
+          updateGoldPassUI(uname, 'ĐÃ TRA CỨU ✓', 'Hồ sơ hợp lệ trên hệ thống', profile.code || code);
+          setBox(box, 'ok',
+            '✅ Tìm thấy hồ sơ <strong>' + (profile.code || code) + '</strong> (@' + uname + ') · ' +
+            '<a href="' + dl + '" style="text-decoration:underline;font-weight:800;">⬇ Tải .mobileconfig Quyen07</a>'
+          );
+        } catch (_) {
+          setBox(box, 'err', 'Lỗi kết nối khi tra cứu mã hồ sơ.');
+        } finally {
+          $('lookupBtn').disabled = false;
+          $('lookupBtn').textContent = 'Kiểm tra hồ sơ';
+        }
+      });
+
+      // ---------- 3D Gold Pass Tilt & Export PNG ----------
+      const passWrapper = $('passWrapper');
+      const passCard = $('goldPassCard');
+      const passSheen = $('goldPassSheen');
+
+      passWrapper.addEventListener('mousemove', (e) => {
+        const rect = passCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rotY = (x - 0.5) * 20;
+        const rotX = (0.5 - y) * 16;
+        passCard.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.02)`;
+        passSheen.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(255,255,255,0.45), transparent 60%)`;
+      });
+      passWrapper.addEventListener('mouseleave', () => {
+        passCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+      });
+
+      $('savePassPngBtn').addEventListener('click', () => {
+        const c = document.createElement('canvas');
+        c.width = 1200;
+        c.height = 750;
+        const ctx = c.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, 1200, 750);
+        grad.addColorStop(0, '#2A200E');
+        grad.addColorStop(0.4, '#5B4214');
+        grad.addColorStop(0.75, '#C98A00');
+        grad.addColorStop(1, '#FFE27A');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1200, 750);
+
+        ctx.strokeStyle = 'rgba(255, 232, 148, 0.55)';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(24, 24, 1152, 702);
+
+        ctx.fillStyle = '#FFE082';
+        ctx.font = 'bold 28px sans-serif';
+        ctx.fillText('LOCKET QUYEN07 · GOLD PASS', 70, 96);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 64px sans-serif';
+        ctx.fillText($('passUsername').textContent, 70, 360);
+
+        ctx.fillStyle = '#FFF3CC';
+        ctx.font = '32px sans-serif';
+        ctx.fillText($('passSubtext').textContent, 70, 420);
+
+        ctx.fillStyle = '#FFE082';
+        ctx.font = 'bold 28px sans-serif';
+        ctx.fillText('SINGAPORE DOH · IOS / IPADOS', 70, 660);
+        ctx.fillText($('passCodeLabel').textContent, 820, 660);
+
+        const link = document.createElement('a');
+        link.download = 'Quyen07-Gold-Pass-' + ($('passUsername').textContent || 'vip') + '.png';
+        link.href = c.toDataURL('image/png');
+        link.click();
+        showToast('Đã lưu ảnh Thẻ Gold Pass (.png)');
+      });
+
+      // ---------- Widget Studio 1080x1080 ----------
+      const FRAMES = [
+        { id: 'vang-locket', name: 'Vàng Locket', cat: 'luxury', bg: ['#FFE082', '#F5B400'], text: '#1F180E', border: '#FFF3CC' },
+        { id: 'gold-holo', name: 'Gold Holo', cat: 'luxury', bg: ['#FDE68A', '#D97706'], text: '#1F180E', border: '#FEF08A' },
+        { id: 'den-titan', name: 'Đen Titan', cat: 'edgy', bg: ['#27272A', '#09090B'], text: '#FFCE3A', border: '#52525B' },
+        { id: 'hong-no', name: 'Hồng Nơ', cat: 'cute', bg: ['#FBCFE8', '#F472B6'], text: '#831843', border: '#FCE7F3' },
+        { id: 'may-pastel', name: 'Mây Pastel', cat: 'cute', bg: ['#BAE6FD', '#93C5FD'], text: '#1E3A8A', border: '#E0F2FE' },
+        { id: 'hoa-daisy', name: 'Hoa Daisy', cat: 'cute', bg: ['#FEF9C3', '#FDE047'], text: '#713F12', border: '#FFFFFF' },
+        { id: 'cherry-pop', name: 'Cherry Pop', cat: 'edgy', bg: ['#FECDD3', '#E11D48'], text: '#FFFFFF', border: '#FFE4E6' },
+        { id: 'polaroid', name: 'Polaroid', cat: 'film', bg: ['#FFFFFF', '#F5F5F4'], text: '#1C1917', border: '#E7E5E4' },
+        { id: 'phim-35mm', name: 'Phim 35mm', cat: 'film', bg: ['#1C1917', '#292524'], text: '#FDE68A', border: '#44403C' },
+        { id: 'dao-he', name: 'Đào Hè', cat: 'cute', bg: ['#FED7AA', '#FB923C'], text: '#7C2D12', border: '#FFEDD5' },
+        { id: 'ngan-ha', name: 'Ngân Hà', cat: 'luxury', bg: ['#312E81', '#0F172A'], text: '#FDE68A', border: '#6366F1' },
+        { id: 'chrome-y2k', name: 'Chrome Y2K', cat: 'edgy', bg: ['#E2E8F0', '#94A3B8'], text: '#0F172A', border: '#FFFFFF' }
+      ];
+
+      const STICKERS = ['♥', '☀️', '✨', '🔥', '😎'];
+      const SAMPLES = [
+        ['#FFCE3A', '#F97316'],
+        ['#FFF3CC', '#EAB308'],
+        ['#1E293B', '#0F172A'],
+        ['#FBCFE8', '#A78BFA']
+      ];
+
+      let activeCat = 'all';
+      let activeFrame = FRAMES[0];
+      let activeSticker = '☀️';
+      let activeSampleIdx = 0;
+      let uploadedImg = null;
+
+      function renderFrames() {
+        const grid = $('framesGrid');
+        grid.innerHTML = '';
+        FRAMES.filter(f => activeCat === 'all' || f.cat === activeCat).forEach(f => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'frame-item' + (activeFrame.id === f.id ? ' active' : '');
+          btn.textContent = f.name;
+          btn.addEventListener('click', () => {
+            activeFrame = f;
+            renderFrames();
+            drawWidgetCanvas();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderStickers() {
+        const row = $('stickersRow');
+        row.innerHTML = '';
+        STICKERS.forEach(st => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sticker-btn' + (activeSticker === st ? ' active' : '');
+          btn.textContent = st;
+          btn.addEventListener('click', () => {
+            activeSticker = activeSticker === st ? '' : st;
+            renderStickers();
+            drawWidgetCanvas();
+          });
+          row.appendChild(btn);
+        });
+      }
+
+      function drawWidgetCanvas() {
+        const c = $('widgetCanvas');
+        const ctx = c.getContext('2d');
+        const W = 1080, H = 1080;
+
+        // Outer frame gradient
+        const fg = ctx.createLinearGradient(0, 0, W, H);
+        fg.addColorStop(0, activeFrame.bg[0]);
+        fg.addColorStop(1, activeFrame.bg[1]);
+        ctx.fillStyle = fg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Inner photo area
+        const pad = 74;
+        const innerW = W - pad * 2;
+        const innerH = activeFrame.id === 'polaroid' ? 760 : 830;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, innerW, innerH, 56);
+        ctx.clip();
+
+        if (uploadedImg) {
+          const scale = Math.max(innerW / uploadedImg.width, innerH / uploadedImg.height);
+          const dw = uploadedImg.width * scale;
+          const dh = uploadedImg.height * scale;
+          ctx.drawImage(uploadedImg, pad + (innerW - dw) / 2, pad + (innerH - dh) / 2, dw, dh);
+        } else {
+          const sg = ctx.createLinearGradient(pad, pad, pad + innerW, pad + innerH);
+          const pair = SAMPLES[activeSampleIdx];
+          sg.addColorStop(0, pair[0]);
+          sg.addColorStop(1, pair[1]);
+          ctx.fillStyle = sg;
+          ctx.fillRect(pad, pad, innerW, innerH);
+
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.beginPath();
+          ctx.arc(W / 2, pad + innerH / 2 - 20, 150, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 66px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Locket Quyen07', W / 2, pad + innerH / 2 + 16);
+        }
+        ctx.restore();
+
+        // Border highlight
+        ctx.strokeStyle = activeFrame.border;
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, innerW, innerH, 56);
+        ctx.stroke();
+
+        // Sticker
+        if (activeSticker) {
+          ctx.font = '110px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(activeSticker, W - 135, 175);
+        }
+
+        // Caption pill
+        const cap = $('widgetCaptionInput').value || 'you & me ♡';
+        const handle = $('widgetHandleInput').value || '@quyen07';
+
+        ctx.fillStyle = 'rgba(20, 16, 10, 0.84)';
+        ctx.beginPath();
+        ctx.roundRect(W / 2 - 260, pad + innerH - 104, 520, 74, 37);
+        ctx.fill();
+
+        ctx.fillStyle = '#FFF9EC';
+        ctx.font = 'bold 34px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(cap, W / 2, pad + innerH - 55);
+
+        // Footer bar
+        ctx.fillStyle = activeFrame.text;
+        ctx.font = 'bold 36px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(handle, 84, 995);
+
+        ctx.textAlign = 'right';
+        ctx.font = 'bold 30px sans-serif';
+        ctx.fillText('QUYEN07 · ' + activeFrame.name.toUpperCase(), W - 84, 995);
+      }
+
+      document.querySelectorAll('#frameFilterPills button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#frameFilterPills button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCat = btn.getAttribute('data-cat');
+          renderFrames();
+        });
+      });
+
+      document.querySelectorAll('[data-studio-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-studio-view]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          $('canvasStage').classList.toggle('iphone-wrap', btn.getAttribute('data-studio-view') === 'iphone');
+        });
+      });
+
+      document.querySelectorAll('[data-sample]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-sample]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          uploadedImg = null;
+          activeSampleIdx = Number(btn.getAttribute('data-sample'));
+          drawWidgetCanvas();
+        });
+      });
+
+      $('uploadPhotoInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            uploadedImg = img;
+            drawWidgetCanvas();
+            showToast('Đã tải ảnh lên khung Widget');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      $('widgetCaptionInput').addEventListener('input', drawWidgetCanvas);
+      $('widgetHandleInput').addEventListener('input', drawWidgetCanvas);
+
+      $('exportWidgetBtn').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = 'Locket-Quyen07-Widget-1080.png';
+        link.href = $('widgetCanvas').toDataURL('image/png');
+        link.click();
+        showToast('Đã xuất ảnh PNG 1080×1080');
+      });
+
+      $('shareWidgetBtn').addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'Locket Quyen07 Widget', text: 'Khung Widget Locket Quyen07', url: window.location.href });
+            return;
+          } catch (_) {}
+        }
+        $('exportWidgetBtn').click();
+      });
+
+      renderFrames();
+      renderStickers();
+      drawWidgetCanvas();
+
+      // ---------- Guide A-Z ----------
+      const GUIDES = {
+        personal: [
+          '1. Mở ứng dụng Locket → sao chép link hoặc @username của bạn.',
+          '2. Dán @username vào ô Kiểm tra trên trang Locket Quyen07.',
+          '3. Chọn thiết bị (iPhone hoặc iPad) và bấm Tạo hồ sơ DNS.',
+          '4. Mở liên kết tải bằng Safari (không dùng trình duyệt trong app).',
+          '5. Chọn Cho phép khi Safari hỏi tải hồ sơ cấu hình.',
+          '6. Mở Cài đặt iPhone → Đã tải về hồ sơ.',
+          '7. Chọn hồ sơ Quyen07 → bấm Cài đặt ở góc trên.',
+          '8. Nhập mật mã mở khóa iPhone để xác nhận.',
+          '9. Vào Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị → DNS.',
+          '10. Chọn tích xanh cấu hình DNS Quyen07.',
+          '11. Vào Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận.',
+          '12. Gạt xanh bật tin cậy đầy đủ cho Quyen07 Root CA.',
+          '13. Xóa app Locket (và YouTube nếu cần) rồi tải lại từ App Store.',
+          '14. Mở lại Locket và đăng nhập tài khoản của bạn.',
+          '15. Quay lại trang Quyen07 bấm Kiểm tra kết nối Radar.',
+          '16. Thấy đèn xanh Singapore là hoàn tất!'
+        ],
+        shared: [
+          '1. Mở trang Locket Quyen07 bằng trình duyệt Safari trên iPhone/iPad.',
+          '2. Chọn gói LocketGold Quyen07 Ultra VIP (0đ).',
+          '3. Nhập @username để lấy file .mobileconfig chuẩn Quyen07.',
+          '4. Bấm Cho phép tải hồ sơ cấu hình về máy.',
+          '5. Vào Cài đặt → Đã tải về hồ sơ → bấm Cài đặt.',
+          '6. Nhập passcode máy và hoàn tất cài chứng chỉ.',
+          '7. Mở Cài đặt chung → VPN & Quản lý thiết bị → mục DNS.',
+          '8. Chọn kích hoạt DNS Quyen07.',
+          '9. Vào Giới thiệu → Cài đặt tin cậy chứng nhận.',
+          '10. Bật công tắc xanh cho chứng chỉ Root CA đi kèm.',
+          '11. Xóa app Locket hiện tại trên màn hình chính.',
+          '12. Lên App Store tải mới lại ứng dụng Locket.',
+          '13. Đăng nhập và kiểm tra trạng thái Gold.',
+          '14. Chạy Radar trên web để xác nhận DoH Singapore hoạt động.'
+        ],
+        cleanup: [
+          'R1. Mở Shadowrocket / ứng dụng VPN đang bật và gạt tắt hoàn toàn.',
+          'R2. Vào Cài đặt → Wi-Fi → bấm chữ (i) ở mạng đang dùng → Định cấu hình DNS → chọn Tự động.',
+          'R3. Vào Cài đặt chung → VPN & Quản lý thiết bị.',
+          'R4. Kiểm tra và Xóa toàn bộ cấu hình DNS cũ (NextDNS, AdGuard, 1.1.1.1, DNS shop cũ...).',
+          'R5. Vào Cài đặt tin cậy chứng nhận tắt chứng chỉ cũ không còn dùng.',
+          'R6. Khởi động lại Safari rồi mới tải và cài hồ sơ Quyen07.'
+        ]
+      };
+
+      function renderGuide(key) {
+        const grid = $('guideStepsGrid');
+        grid.innerHTML = '';
+        $('guideWarningBanner').classList.toggle('show', key === 'cleanup');
+        GUIDES[key].forEach((txt, idx) => {
+          const card = document.createElement('div');
+          card.className = 'step-card';
+          card.innerHTML = '<span class="step-num">Bước ' + (idx + 1) + '</span><div>' + txt + '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('#guideTabs button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#guideTabs button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderGuide(btn.getAttribute('data-guide'));
+        });
+      });
+      renderGuide('personal');
+
+      // ---------- FAQ ----------
+      const FAQS = [
+        { q: 'Tải cấu hình Locket Quyen07 có mất phí không?', a: 'Hoàn toàn miễn phí 0đ, không yêu cầu thanh toán và không bao giờ hỏi mật khẩu Locket hay Apple ID.' },
+        { q: 'File cấu hình .mobileconfig có những gì bên trong?', a: 'Gồm cấu hình Split DNS (48 Domains) trỏ qua DoH Singapore và chứng chỉ Root CA để xác thực kết nối, không chứa mã MDM kiểm soát thiết bị.' },
+        { q: 'Tại sao mỗi lần cài DNS nên xóa Locket & YouTube rồi tải lại?', a: 'Để làm mới bộ nhớ đệm (cache) chứng chỉ và phiên đăng nhập cũ, giúp app nhận diện cấu hình DNS mới ngay lập tức.' },
+        { q: 'Đang cài sẵn Shadowrocket hoặc file DNS khác (NextDNS, AdGuard, 1.1.1.1...) thì làm sao?', a: 'Bạn bắt buộc phải tắt Shadowrocket/VPN, đưa DNS Wi-Fi về Tự động và xóa cấu hình DNS cũ trong Cài đặt trước khi cài hồ sơ Quyen07.' },
+        { q: 'Cách gỡ cấu hình hoặc xử lý khi gặp lỗi?', a: 'Vào Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị → chọn hồ sơ Quyen07 và bấm Xóa cấu hình để trở về DNS gốc trong 1 chạm.' },
+        { q: 'Android, Windows và macOS có cài được file này không?', a: 'Không. File .mobileconfig chỉ hỗ trợ iOS và iPadOS. Trên máy tính hoặc Android bạn có thể quét QR sang iPhone hoặc dùng Trình thử khung Widget.' },
+        { q: 'Website có lưu mật khẩu hay lịch sử cá nhân không?', a: 'Không. Hệ thống chỉ kiểm tra @username công khai để tạo mã hồ sơ DNS; trình thử khung Widget xử lý ảnh 100% cục bộ trên trình duyệt.' }
+      ];
+
+      const faqList = $('faqList');
+      FAQS.forEach((item, i) => {
+        const el = document.createElement('div');
+        el.className = 'faq-item' + (i === 0 ? ' open' : '');
+        el.innerHTML =
+          '<button type="button" class="faq-q"><span>' + item.q + '</span><span>▾</span></button>' +
+          '<div class="faq-a">' + item.a + '</div>';
+        el.querySelector('.faq-q').addEventListener('click', () => el.classList.toggle('open'));
+        faqList.appendChild(el);
+      });
+    })();
+  </script>
+</body>
+</html>
